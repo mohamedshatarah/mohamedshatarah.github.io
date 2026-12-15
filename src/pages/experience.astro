@@ -3,7 +3,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { site } from '../data/site';
-import { underReview } from '../data/publications';
+import { manuscripts } from '../data/publications';
 import teachingClass from '../assets/img/teaching-class.jpg';
 
 type Item = { title: string; status?: string; href?: string; bullets: string[] };
@@ -14,21 +14,21 @@ const research: Role[] = [
     when: 'August 2023 – present', title: 'Graduate Research Assistant', where: 'University of Tennessee, Knoxville · Water Infrastructure Laboratory, Department of Civil and Environmental Engineering',
     lines: [
       {
-        // Under review: titles only, until the manuscripts are published.
+        // Manuscripts in preparation: titles and current submission statuses.
         name: 'Toward a digital twin of a wastewater treatment plant',
-        note: 'Two first-author manuscripts under review; details will follow publication.',
-        items: underReview.map((m) => ({ title: m.title, status: 'Under review', bullets: [] })),
+        note: 'Two first-author manuscripts in preparation. Further details will follow publication.',
+        items: manuscripts.map((m) => ({ title: m.title, status: m.status, bullets: [] })),
       },
       {
         name: 'Learned models of stormwater treatment units',
         items: [
           { title: 'Transient three-dimensional (3D) flow in a separator', status: 'Journal of Environmental Engineering', href: '/projects/stormwater/', bullets: [
             'Developed an operator-learning model, a multiple-input operator network (MIONet) encoder with a fully connected decoder in PyTorch, that predicts velocity and particle concentration anywhere in a hydrodynamic separator, at any time during a storm, from five storm-loading parameters.',
-            'Trained it on 620 transient 3D OpenFOAM simulations run on ISAAC-NG, using unsteady Reynolds-averaged Navier-Stokes (URANS) turbulence modeling and nine particle classes; on 62 unseen storms, R² was 0.99 for velocity and 0.93 for particle concentration against CFD.',
+            'Built a dataset of 620 transient 3D OpenFOAM simulations on ISAAC-NG, using unsteady Reynolds-averaged Navier-Stokes (URANS) turbulence modeling and nine particle classes. Used 496 cases for training, 62 for validation and 62 for testing. Aggregate test-set R² against CFD was 0.99 for velocity and 0.93 for particle concentration.',
             'Replays an 18.5-hour CFD storm simulation in about 7 seconds on the same processor core; used automatic differentiation to map how the 3D concentration field responds to each storm parameter.',
           ] },
           { title: 'Physics-informed operator learning for clarification basins', status: 'Water Research', bullets: [
-            'Coauthored a study pairing a deep operator network (DeepONet) encoder with a physics-informed decoder to predict depth-averaged velocity and particle-concentration fields across basin geometries and loads, trained on a 100,000-case CFD database.',
+            'Coauthored a study pairing a deep operator network (DeepONet) encoder with a physics-informed decoder to predict depth-averaged velocity and particle-concentration fields across basin geometries and loads, using a 100,000-case CFD database with 80,000 training cases.',
           ] },
         ],
       },
@@ -92,7 +92,7 @@ const awards = [
 
 const skills = [
   { name: 'Scientific machine learning', text: 'PyTorch, JAX, deep learning, neural operators (DeepONet, MIONet), physics-informed neural networks (PINNs), surrogate and reduced-order modeling, automatic and implicit differentiation, sensitivity analysis, Optuna, graphics processing unit (GPU) training.' },
-  { name: 'CFD and multiphysics', text: 'OpenFOAM, Ansys Fluent, Ansys CFX, Reynolds-averaged Navier-Stokes (RANS and URANS) turbulence modeling, direct numerical simulation (DNS), multiphase and drift-flux models, particle transport, heat transfer and phase change, radiation, preCICE coupling, structured and unstructured meshing.' },
+  { name: 'CFD and multiphysics', text: 'OpenFOAM, Ansys Fluent, Reynolds-averaged Navier-Stokes (RANS and URANS) turbulence modeling, direct numerical simulation (DNS), multiphase and drift-flux models, particle transport, heat transfer and phase change, radiation, preCICE coupling, structured and unstructured meshing.' },
   { name: 'Programming and computing', text: 'Python, C++, MATLAB, Linux HPC clusters with Slurm batch jobs, Dakota.' },
   { name: 'Process modeling', text: 'Activated Sludge Model No. 1 (ASM1), Benchmark Simulation Model No. 1 (BSM1), plant-wide wastewater treatment modeling.' },
   { name: 'Computer-aided design (CAD)', text: 'SOLIDWORKS, AutoCAD.' },
@@ -104,7 +104,7 @@ const skills = [
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / Experience</nav>
       <p class="kicker">Experience</p>
       <h1>Research, industry, teaching and leadership</h1>
-      <p class="dek">Mechanical engineer completing a Ph.D. in civil engineering, combining computational fluid dynamics (CFD), scientific machine learning and high-performance computing (HPC) to support design and control decisions in engineering systems. Builds CFD models, trains neural-operator surrogates on the simulated fields, and couples them into differentiable system-level models, working toward digital twins connected to live measurements and control. Industry CFD experience with heating, ventilation and air-conditioning (HVAC) equipment, cleanrooms, solar collectors, fuel cells and electrolyzers. Three journal articles and two first-author manuscripts under review.</p>
+      <p class="dek">Mechanical engineer completing a Ph.D. in civil engineering, combining computational fluid dynamics (CFD), scientific machine learning and high-performance computing (HPC) to support design and control decisions in engineering systems. Builds CFD models, trains neural-operator surrogates on the simulated fields, and couples them into differentiable system-level models, working toward digital twins connected to live measurements and control. Industry CFD experience with heating, ventilation and air-conditioning (HVAC) equipment, cleanrooms, solar collectors, fuel cells and electrolyzers. Three journal articles and two first-author manuscripts in preparation.</p>
       <div class="btn-row" style="margin-top: 1.4rem">
         <a class="btn" href={`mailto:${site.email}`}>Email</a>
         <a class="btn btn-ghost" href="/#publications">Publications</a>
@@ -117,8 +117,7 @@ const skills = [
       <h2 class="subhead" style="margin-top: 0">Education</h2>
       <ul class="timeline">
         <li><span class="when">Expected May 2027</span><div><h3>Ph.D., Civil Engineering (Water Resources Engineering)</h3><p class="where">University of Tennessee, Knoxville</p></div></li>
-        <li><span class="when">Expected December 2026</span><div><h3>M.S., Environmental Engineering (Water Resources)</h3><p class="where">University of Tennessee, Knoxville</p></div></li>
-        <li><span class="when">July 2021</span><div><h3>B.S., Mechanical Engineering</h3><p class="where">Alexandria University, Egypt</p></div></li>
+        <li><span class="when">June 2021</span><div><h3>B.S., Mechanical Engineering</h3><p class="where">Alexandria University, Egypt</p></div></li>
       </ul>
 
       <h2 class="subhead">Research experience</h2>

@@ -6,7 +6,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 import { projects } from '../data/projects';
-import { journalPapers, underReview, talks, markMe, type Paper, type Manuscript } from '../data/publications';
+import { journalPapers, manuscripts, talks, markMe, type Paper, type Manuscript } from '../data/publications';
 import CoupledPlant from '../components/diagrams/CoupledPlant.astro';
 
 import stormCfd from '../assets/stormwater/high-cfd.png';
@@ -21,7 +21,7 @@ const thumbs: Record<Paper['thumb'], { src: ImageMetadata; alt: string }> = {
   basin: { src: basinFields, alt: 'Velocity components and particle concentration in a stormwater basin: CFD, machine-learning prediction and error side by side.' },
   heat: { src: pcmUnit, alt: 'A cut-away 3D view of the heat-storage unit: a conical shell filled with paraffin around a finned copper tube.' },
 };
-const reviewThumbs: Record<Manuscript['thumb'], { src: ImageMetadata; alt: string }> = {
+const manuscriptThumbs: Record<Manuscript['thumb'], { src: ImageMetadata; alt: string }> = {
   clarNn: { src: clarNn, alt: 'Solids concentration in a clarifier, as the surrogate predicts it.' },
   clarCfd: { src: clarCfd, alt: 'Solids concentration in a clarifier, from CFD.' },
 };
@@ -29,7 +29,7 @@ const reviewThumbs: Record<Manuscript['thumb'], { src: ImageMetadata; alt: strin
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
-  dateModified: '2026-10-18',
+  dateModified: '2026-12-15',
   mainEntity: {
     '@type': 'Person',
     name: site.name,
@@ -63,7 +63,7 @@ const jsonLd = {
         </div>
         <ul class="hero-meta">
           <li><strong>3</strong> journal papers</li>
-          <li><strong>2</strong> manuscripts under review</li>
+          <li><strong>2</strong> manuscripts in preparation</li>
           <li><strong>2</strong> awards for presenting research</li>
         </ul>
       </div>
@@ -127,15 +127,16 @@ const jsonLd = {
           </li>
         ))}
       </ol>
-      <h3 class="subhead" id="under-review">Manuscripts under review</h3>
+      <span id="under-review" aria-hidden="true"></span>
+      <h3 class="subhead" id="manuscripts">Manuscripts in preparation</h3>
       <ol class="papers">
-        {underReview.map((m) => (
+        {manuscripts.map((m) => (
           <li class="paper-row">
-            <div class="paper paper-thumb"><Image src={reviewThumbs[m.thumb].src} alt={reviewThumbs[m.thumb].alt} width={320} /></div>
+            <div class="paper paper-thumb"><Image src={manuscriptThumbs[m.thumb].src} alt={manuscriptThumbs[m.thumb].alt} width={320} /></div>
             <div>
               <h3>{m.title}</h3>
               <p class="authors" set:html={markMe(m.authors)} />
-              <p class="venue badges"><span class="badge badge-quiet">Under review</span>{m.award && <span class="badge">{m.award}</span>}</p>
+              <p class="venue badges"><span class="badge badge-quiet">{m.status}</span>{m.award && <span class="badge">{m.award}</span>}</p>
             </div>
           </li>
         ))}
@@ -171,8 +172,7 @@ const jsonLd = {
         <h3 class="subhead" style="margin-top: 0">Education</h3>
         <ul class="facts">
           <li><b>Ph.D., Civil Engineering (Water Resources Engineering)</b><span>University of Tennessee, Knoxville · expected May 2027</span></li>
-          <li><b>M.S., Environmental Engineering (Water Resources)</b><span>University of Tennessee, Knoxville · expected December 2026</span></li>
-          <li><b>B.S., Mechanical Engineering</b><span>Alexandria University, Egypt · July 2021</span></li>
+          <li><b>B.S., Mechanical Engineering</b><span>Alexandria University, Egypt · June 2021</span></li>
         </ul>
         <h3 class="subhead">Recognition</h3>
         <ul class="facts">

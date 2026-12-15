@@ -47,19 +47,21 @@ export const journalPapers: Paper[] = [
   },
 ];
 
-// Manuscripts under review: title, authors and one figure, until they are published.
-export type Manuscript = { authors: string; title: string; thumb: 'clarNn' | 'clarCfd'; award?: string };
-export const underReview: Manuscript[] = [
+// Manuscripts in preparation: current submission status, title, authors and one figure.
+export type Manuscript = { authors: string; title: string; thumb: 'clarNn' | 'clarCfd'; status: string; award?: string };
+export const manuscripts: Manuscript[] = [
   {
     authors: 'Shatarah, M., Liu, K., & Li, H.',
     title: 'Multi-fidelity framework for activated sludge process modeling using neural operators',
     thumb: 'clarNn',
+    status: 'Under revision before submission',
     award: 'Best Presentation Award, SE3 2026',
   },
   {
     authors: 'Shatarah, M., Liu, K., & Li, H.',
     title: 'Can a secondary clarifier be decoupled from the activated sludge process for design and optimization?',
     thumb: 'clarCfd',
+    status: 'Prepared for submission',
   },
 ];
 

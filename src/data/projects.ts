@@ -17,10 +17,10 @@ export type Thumb = { src: ImageMetadata; alt: string; label: string };
 export type Project = { href: string; kicker: string; title: string; summary: string; thumb?: ImageMetadata; thumbAlt?: string; thumbs?: Thumb[]; cover?: boolean; diagram?: 'coupled-plant'; linkLabel?: string; desktopSpan?: number; tabletFull?: boolean };
 export const projects: Project[] = [
   {
-    // Under review: no project page until the manuscripts are published, so the card links to them.
-    href: '/#under-review', kicker: 'Wastewater treatment · Ph.D. research · Under review',
+    // Manuscripts in preparation: the card links to their current submission statuses.
+    href: '/#manuscripts', kicker: 'Wastewater treatment · Ph.D. research · Manuscripts in preparation',
     title: 'Better decisions for water infrastructure',
-    summary: 'My research aims to help engineers make better decisions about the design and control of wastewater and stormwater treatment infrastructure. Two first-author manuscripts are under review; the talk on this work won the SE3 2026 Best Presentation Award.',
+    summary: 'My research aims to help engineers make better decisions about the design and control of wastewater and stormwater treatment infrastructure. Two first-author manuscripts are in preparation. The talk on the neural-operator plant model received the SE3 2026 Best Presentation Award.',
     diagram: 'coupled-plant',
     // Wider than a third of the row, so the plant diagram can be read. It shares the first row with
     // the stormwater card, split so that both texts end at the same height.
