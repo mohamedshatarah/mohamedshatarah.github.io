@@ -89,6 +89,7 @@ PAGES = [
     ("air2o-hvac", "HVAC · AIR2O", "Using CFD to cut the predicted energy use of HVAC designs by 31%", ["ahu-velocity-tile.jpg"]),
     ("heat-storage", "THERMAL STORAGE · J. ENERGY STORAGE, 2024", "Fin geometry that shortens the charging time of a heat-storage unit", ["pcm-row.jpg"]),
     ("numerical-methods", "HOW I WORK", "Below the surrogates: turbulence, solvers, meshes and computing", ["channel-streaks.png"]),
+    ("mesh-generation", "COMPUTATIONAL GEOMETRY · C++", "A 2D mesh generator in C++, from boundary points to Voronoi cells", ["mesh-sampling.png", "mesh-voronoi.jpg"]),
     ("piv-reduced-order-model", "REDUCED-ORDER MODELING · 2024", "Extracting dominant structures in a turbulent flow from 9,000 PIV measurements", ["pod-lab.jpg"]),
     ("energy-and-design", "ENERGY CONVERSION AND DESIGN", "Hydrogen cells, solar heat and mechanical design", ["pem-fuel-cell.jpg", "cad-fan-array.jpg"]),
 ]

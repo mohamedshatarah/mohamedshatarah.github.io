@@ -1,0 +1,131 @@
+---
+// The live layer as a control loop: sensors in a laboratory reactor, a controller and a programmable
+// logic controller (PLC) that set the air pump, and the logged live data. Solid lines are built; the
+// dashed links are in progress: the live data go to the activated-sludge process models, and the models
+// feed back into the controller. uid keeps the arrow markers' ids unique.
+interface Props { uid?: string; decorative?: boolean; variant?: 'wide' | 'tall' }
+const { uid = 'main', decorative = false, variant = 'wide' } = Astro.props;
+const arrow = `url(#cl-arrow-${uid})`;
+const next = `url(#cl-next-${uid})`;
+const label =
+  'A control loop. Sensors in a laboratory activated-sludge reactor send live readings to a controller, a Raspberry Pi running proportional-integral-derivative control. Through a programmable logic controller it sets the speed of the air pump, which aerates the reactor. The controller also logs the live data and sends alerts. Dashed arrows mark the links in progress: the live data go to activated-sludge process models, and the models feed back into the controller.';
+const a11y = decorative ? { 'aria-hidden': 'true' } : { role: 'img', 'aria-label': label };
+---
+{variant === 'wide' ? (
+<svg class="dg control-loop cl-wide" viewBox="0 0 1000 280" {...a11y} xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id={`cl-arrow-${uid}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" class="dg-head" />
+    </marker>
+    <marker id={`cl-next-${uid}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" class="dg-head-next" />
+    </marker>
+  </defs>
+
+  {/* the reactor, its diffuser and the rising air */}
+  <rect x="14" y="46" width="224" height="168" rx="5" class="dg-unit" />
+  <path d="M18 68 H234" class="dg-divider" />
+  <rect x="48" y="196" width="112" height="7" rx="3.5" class="dg-dot" />
+  <g class="dg-bubble">
+    <circle cx="58" cy="182" r="4" /><circle cx="82" cy="172" r="3" /><circle cx="106" cy="184" r="4" /><circle cx="130" cy="171" r="3" /><circle cx="150" cy="183" r="3.5" />
+    <circle cx="66" cy="148" r="3" /><circle cx="92" cy="140" r="4" /><circle cx="118" cy="150" r="3" />
+    <circle cx="56" cy="114" r="4" /><circle cx="82" cy="106" r="3" /><circle cx="108" cy="116" r="4" /><circle cx="134" cy="104" r="3" />
+    <circle cx="70" cy="84" r="3" /><circle cx="96" cy="80" r="4" /><circle cx="122" cy="86" r="3" />
+  </g>
+  <text x="126" y="244" class="cl-title" text-anchor="middle">Laboratory reactor</text>
+  <text x="126" y="270" class="cl-small" text-anchor="middle">activated sludge</text>
+
+  {/* the sensors and their live readings */}
+  <path d="M212 146 V38 H338" class="dg-flow" marker-end={arrow} />
+  <rect x="205" y="142" width="14" height="44" rx="7" class="dg-built" />
+  <text x="236" y="28" class="cl-small" text-anchor="middle">live sensor readings</text>
+
+  {/* the controller and the programmable logic controller */}
+  <rect x="342" y="20" width="240" height="80" rx="8" class="dg-built" />
+  <text x="462" y="54" class="cl-title" text-anchor="middle">Controller</text>
+  <text x="462" y="84" class="cl-small" text-anchor="middle">Raspberry Pi, PID</text>
+  <line x1="462" y1="100" x2="462" y2="146" class="dg-flow" marker-end={arrow} />
+  <rect x="342" y="150" width="240" height="80" rx="8" class="dg-built" />
+  <text x="462" y="184" class="cl-title" text-anchor="middle">PLC</text>
+  <text x="462" y="214" class="cl-small" text-anchor="middle">sets the pump speed</text>
+
+  {/* the air pump and the air line to the diffuser */}
+  <line x1="342" y1="190" x2="318" y2="190" class="dg-flow" marker-end={arrow} />
+  <circle cx="290" cy="190" r="24" class="dg-built" />
+  <path d="M280 177 L305 190 L280 203 Z" class="dg-dot" />
+  <text x="290" y="242" class="cl-small" text-anchor="middle">air pump</text>
+  <path d="M266 190 H226 V200 H164" class="dg-flow" marker-end={arrow} />
+
+  {/* the logged live data, and the links in progress to and from the activated-sludge process models */}
+  <line x1="582" y1="60" x2="666" y2="60" class="dg-flow" marker-end={arrow} />
+  <rect x="670" y="20" width="262" height="80" rx="8" class="dg-built" />
+  <text x="801" y="54" class="cl-title" text-anchor="middle">Live data</text>
+  <text x="801" y="84" class="cl-small" text-anchor="middle">logged, with alerts</text>
+  <line x1="801" y1="100" x2="801" y2="146" class="dg-flow-next" marker-end={next} />
+  <path d="M670 190 H626 V86 H586" class="dg-flow-next" marker-end={next} />
+  <rect x="670" y="150" width="262" height="80" rx="8" class="dg-built" />
+  <text x="801" y="183" class="cl-title" text-anchor="middle">Activated-sludge</text>
+  <text x="801" y="212" class="cl-title" text-anchor="middle">process models</text>
+
+  {/* legend */}
+  <line x1="666" y1="262" x2="706" y2="262" class="dg-flow" />
+  <text x="714" y="268" class="cl-small">built</text>
+  <line x1="790" y1="262" x2="830" y2="262" class="dg-flow-next" />
+  <text x="838" y="268" class="cl-small">in progress</text>
+</svg>
+) : (
+<svg class="dg control-loop cl-tall" viewBox="0 0 640 520" {...a11y} xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id={`cl-arrow-${uid}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" class="dg-head" />
+    </marker>
+    <marker id={`cl-next-${uid}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" class="dg-head-next" />
+    </marker>
+  </defs>
+  {/* the reactor, its diffuser and the rising air */}
+  <rect x="16" y="70" width="220" height="166" rx="5" class="dg-unit" />
+  <path d="M20 92 H232" class="dg-divider" />
+  <rect x="46" y="214" width="110" height="7" rx="3.5" class="dg-dot" />
+  <g class="dg-bubble">
+    <circle cx="56" cy="200" r="4" /><circle cx="80" cy="190" r="3" /><circle cx="104" cy="202" r="4" /><circle cx="128" cy="189" r="3" /><circle cx="148" cy="200" r="3.5" />
+    <circle cx="64" cy="164" r="3" /><circle cx="90" cy="156" r="4" /><circle cx="116" cy="166" r="3" />
+    <circle cx="54" cy="130" r="4" /><circle cx="80" cy="122" r="3" /><circle cx="106" cy="132" r="4" /><circle cx="132" cy="120" r="3" />
+    <circle cx="68" cy="104" r="3" /><circle cx="94" cy="100" r="4" /><circle cx="120" cy="106" r="3" />
+  </g>
+  <text x="126" y="272" class="cl-title" text-anchor="middle">Laboratory reactor</text>
+  <text x="126" y="300" class="cl-small" text-anchor="middle">activated sludge</text>
+  {/* the sensors and their live readings */}
+  <path d="M210 164 V46 H326" class="dg-flow" marker-end={arrow} />
+  <rect x="203" y="160" width="14" height="44" rx="7" class="dg-built" />
+  <text x="260" y="34" class="cl-small" text-anchor="middle">live readings</text>
+  {/* the controller and the programmable logic controller */}
+  <rect x="330" y="20" width="260" height="80" rx="8" class="dg-built" />
+  <text x="460" y="54" class="cl-title" text-anchor="middle">Controller</text>
+  <text x="460" y="84" class="cl-small" text-anchor="middle">Raspberry Pi, PID</text>
+  <line x1="460" y1="100" x2="460" y2="146" class="dg-flow" marker-end={arrow} />
+  <rect x="330" y="150" width="260" height="80" rx="8" class="dg-built" />
+  <text x="460" y="184" class="cl-title" text-anchor="middle">PLC</text>
+  <text x="460" y="214" class="cl-small" text-anchor="middle">sets the pump speed</text>
+  {/* the air pump and the air line to the diffuser */}
+  <line x1="330" y1="190" x2="309" y2="190" class="dg-flow" marker-end={arrow} />
+  <circle cx="283" cy="190" r="22" class="dg-built" />
+  <path d="M274 178 L297 190 L274 202 Z" class="dg-dot" />
+  <path d="M261 190 H224 V217 H160" class="dg-flow" marker-end={arrow} />
+  {/* the logged live data, and the links in progress to and from the activated-sludge process models */}
+  <path d="M590 60 H606 V330 H594" class="dg-flow" marker-end={arrow} />
+  <rect x="330" y="290" width="260" height="80" rx="8" class="dg-built" />
+  <text x="460" y="324" class="cl-title" text-anchor="middle">Live data</text>
+  <text x="460" y="354" class="cl-small" text-anchor="middle">logged, with alerts</text>
+  <line x1="460" y1="370" x2="460" y2="416" class="dg-flow-next" marker-end={next} />
+  <path d="M590 460 H626 V38 H594" class="dg-flow-next" marker-end={next} />
+  <rect x="330" y="420" width="260" height="80" rx="8" class="dg-built" />
+  <text x="460" y="453" class="cl-title" text-anchor="middle">Activated-sludge</text>
+  <text x="460" y="482" class="cl-title" text-anchor="middle">process models</text>
+  {/* legend */}
+  <line x1="40" y1="420" x2="80" y2="420" class="dg-flow" />
+  <text x="90" y="426" class="cl-small">built</text>
+  <line x1="40" y1="460" x2="80" y2="460" class="dg-flow-next" />
+  <text x="90" y="466" class="cl-small">in progress</text>
+</svg>
+)}

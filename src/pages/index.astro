@@ -8,6 +8,7 @@ import { site } from '../data/site';
 import { projects } from '../data/projects';
 import { journalPapers, manuscripts, talks, markMe, type Paper, type Manuscript } from '../data/publications';
 import CoupledPlant from '../components/diagrams/CoupledPlant.astro';
+import ControlLoop from '../components/diagrams/ControlLoop.astro';
 
 import stormCfd from '../assets/stormwater/high-cfd.png';
 import basinFields from '../assets/img/basin-fields.jpg';
@@ -29,7 +30,7 @@ const manuscriptThumbs: Record<Manuscript['thumb'], { src: ImageMetadata; alt: s
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
-  dateModified: '2026-12-15',
+  dateModified: '2026-12-16',
   mainEntity: {
     '@type': 'Person',
     name: site.name,
@@ -41,7 +42,7 @@ const jsonLd = {
       { '@type': 'CollegeOrUniversity', name: 'University of Tennessee, Knoxville' },
       { '@type': 'CollegeOrUniversity', name: 'Alexandria University' },
     ],
-    knowsAbout: ['Computational fluid dynamics', 'Scientific machine learning', 'Neural operators', 'Surrogate modeling', 'Coupled systems', 'Digital twins', 'Wastewater treatment', 'Stormwater treatment', 'HVAC', 'Thermal energy storage'],
+    knowsAbout: ['Computational fluid dynamics', 'Scientific machine learning', 'Neural operators', 'Surrogate modeling', 'Coupled systems', 'Digital twins', 'Process control', 'Instrumentation', 'Wastewater treatment', 'Stormwater treatment', 'HVAC', 'Thermal energy storage'],
     sameAs: [site.links.linkedin, site.links.scholar, site.links.github],
   },
 };
@@ -85,6 +86,14 @@ const jsonLd = {
                 <figure>
                   <CoupledPlant uid="card" />
                   <figcaption><strong>The coupled plant.</strong> Five biological reactors pass feed solids to the clarifier, drawn as the solids field the neural network predicts; return sludge flows back to the first reactor.</figcaption>
+                </figure>
+              </div>
+            ) : p.diagram === 'control-loop' ? (
+              <div class="tile-media plant loop">
+                <figure>
+                  <ControlLoop uid="card" />
+                  <ControlLoop uid="card-tall" variant="tall" />
+                  <figcaption><strong>From sensing to control.</strong> Live readings set the air pump; the dashed links are in progress.</figcaption>
                 </figure>
               </div>
             ) : p.thumbs ? (
@@ -161,7 +170,7 @@ const jsonLd = {
 
         <h3 class="subhead">Experience</h3>
         <ul class="facts">
-          <li><b>Graduate Research Assistant, University of Tennessee, Knoxville</b><span>August 2023 – present · Research in flow and particle transport, neural surrogates and coupled activated-sludge models.</span></li>
+          <li><b>Graduate Research Assistant, University of Tennessee, Knoxville</b><span>August 2023 – present · Research in flow and particle transport, neural surrogates and coupled activated-sludge models, and live aeration control for a U.S.&nbsp;Department&nbsp;of&nbsp;Energy&nbsp;project.</span></li>
           <li><b>Research and Development Engineer, Air2O</b><span>December 2021 – July 2023 · Used CFD to guide HVAC designs and evaluate cooling technologies; prepared commercial air-conditioning layouts in AutoCAD.</span></li>
           <li><b>Part-time Freelance CFD Engineer, independent clients and Upwork</b><span>2021 – 2023 · Airflow and thermal simulations for cleanrooms, fuel cells, electrolyzers and evacuated-tube solar collectors.</span></li>
           <li><b>Undergraduate Researcher, Alexandria University</b><span>July 2020 – July 2021 · Numerical and thermal engineering work, including C++ mesh-generation algorithms under Dr. Mohamed S. Ebeida, research scientist at Sandia National Laboratories.</span></li>
@@ -171,7 +180,8 @@ const jsonLd = {
       <div>
         <h3 class="subhead" style="margin-top: 0">Education</h3>
         <ul class="facts">
-          <li><b>Ph.D., Civil Engineering (Water Resources Engineering)</b><span>University of Tennessee, Knoxville · expected May 2027</span></li>
+          <li><b>Ph.D., Civil Engineering (Water Resources Engineering)</b><span>University of Tennessee, Knoxville · May 2027</span></li>
+          <li><b>M.S., Environmental Engineering (Water Resources)</b><span>University of Tennessee, Knoxville · December 2026</span></li>
           <li><b>B.S., Mechanical Engineering</b><span>Alexandria University, Egypt · June 2021</span></li>
         </ul>
         <h3 class="subhead">Recognition</h3>

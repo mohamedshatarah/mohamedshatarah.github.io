@@ -206,6 +206,8 @@ sup, sub { line-height: 0; }
 }
 /* Narrow screens: the links become a scrollable strip under the name. */
 @media (max-width: 860px) {
+  /* The header is two rows tall here (about 98 px), so in-page links stop below it. */
+  html { scroll-padding-top: 116px; }
   .header-inner { flex-wrap: wrap; gap: 0 12px; padding-top: 10px; }
   .header-actions { margin-left: auto; }
   .nav {
@@ -274,6 +276,18 @@ svg.dg { width: 100%; height: auto; }
 .dg .cv-title { font-size: 19px; font-weight: 700; fill: var(--navy); }
 .dg .cv-small { font-size: 15px; fill: var(--muted); }
 .dg .cv-tiny { font-size: 13.6px; fill: var(--muted); }
+/* The control-loop diagram: solid lines are built; the dashed teal links are under way. */
+.dg .cl-title { font-size: 24px; font-weight: 700; fill: var(--navy); }
+.dg .cl-small { font-size: 19px; fill: var(--muted); }
+.dg .dg-flow-next { stroke: var(--teal); stroke-width: 1.7; fill: none; stroke-dasharray: 6 5; }
+.dg .dg-head-next { fill: var(--teal); }
+/* The control-loop card draws a taller version of its diagram on phones, so its labels stay readable. */
+.tile-media.loop .cl-tall { display: none; }
+@media (max-width: 620px) {
+  .tile-media.loop .cl-wide { display: none; }
+  .tile-media.loop .cl-tall { display: block; }
+  .projects-grid > .tile.tablet-full .tile-media.loop { aspect-ratio: auto; height: auto; }
+}
 
 /* ---------- stat tiles: label, value, context (value in the same sans, proportional figures) ---------- */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
@@ -335,7 +349,7 @@ details.more li b { color: var(--heading); font-weight: 650; }
 .about-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 64px); }
 @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; } }
 .facts { list-style: none; padding: 0; margin: 0 0 1.6rem; }
-.facts li { margin: 0 0 0.85rem; }
+.facts li { margin: 0 0 0.85rem; text-wrap: pretty; }
 .facts b { display: block; color: var(--heading); font-weight: 650; }
 .facts span { color: var(--muted); font-size: 0.93rem; }
 .photo { margin: 0; }
@@ -479,6 +493,7 @@ pre.bibtex {
 .timeline li li { font-size: 0.96rem; }
 .timeline .line-head { margin: 1rem 0 0.2rem; font-weight: 650; color: var(--heading); display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
 .timeline .line-head a { font-weight: 620; font-size: 0.86rem; }
+.timeline .line-head .badges { display: inline-flex; flex-wrap: wrap; gap: 6px; }
 .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
 .skills li { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; }
 .skills b { display: block; color: var(--heading); margin-bottom: 6px; }
@@ -533,6 +548,6 @@ pre.bibtex {
 .projects-grid > .tile.custom .tile-media.pair { align-items: stretch; }
 .projects-grid > .tile.custom .tile-media.pair figure { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
 .projects-grid > .tile.custom .tile-media.pair img { min-height: 0; }
-/* An under-review manuscript can carry its award beside its status. */
+/* A manuscript can carry its award beside its status. */
 .paper-row .venue.badges { display: flex; flex-wrap: wrap; gap: 6px; }
 .timeline .line-note { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.93rem; }

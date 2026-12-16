@@ -7,7 +7,7 @@ import { manuscripts } from '../data/publications';
 import teachingClass from '../assets/img/teaching-class.jpg';
 
 type Item = { title: string; status?: string; href?: string; bullets: string[] };
-type Role = { when: string; title: string; where: string; lines?: { name: string; href?: string; note?: string; items: Item[] }[]; bullets?: string[]; href?: string; hrefLabel?: string };
+type Role = { when: string; title: string; where: string; lines?: { name: string; id?: string; href?: string; note?: string; items: Item[] }[]; bullets?: string[]; href?: string; hrefLabel?: string };
 
 const research: Role[] = [
   {
@@ -18,6 +18,17 @@ const research: Role[] = [
         name: 'Toward a digital twin of a wastewater treatment plant',
         note: 'Two first-author manuscripts in preparation. Further details will follow publication.',
         items: manuscripts.map((m) => ({ title: m.title, status: m.status, bullets: [] })),
+      },
+      {
+        // The live layer, in general terms.
+        name: 'Live measurement and aeration control', id: 'live-control',
+        items: [
+          { title: 'Laboratory activated-sludge reactor', status: 'U.S. Department of Energy project · In progress', bullets: [
+            'Lead the electrical control of dissolved oxygen in a laboratory activated-sludge reactor for a U.S. Department of Energy project on energy-efficient aeration.',
+            'Built the automated system: live water-quality sensors, a proportional-integral-derivative (PID) controller on a Raspberry Pi that adjusts the air pump through a programmable logic controller (PLC), automatic safety stops, fault recovery and e-mail alerts.',
+            'Now: completing a biological reactor model and connecting the live measurements and control to activated-sludge process models, as the measurement and control layer of a digital twin.',
+          ] },
+        ],
       },
       {
         name: 'Learned models of stormwater treatment units',
@@ -38,7 +49,7 @@ const research: Role[] = [
     when: 'July 2020 – July 2021', title: 'Undergraduate Researcher', where: 'Alexandria University, Egypt',
     lines: [{
       name: '', items: [
-        { title: 'Two-dimensional (2D) mesh generator in C++', href: '/projects/numerical-methods/', bullets: [
+        { title: 'Two-dimensional (2D) mesh generator in C++', href: '/projects/mesh-generation/', bullets: [
           'Implemented structured and unstructured 2D mesh generation from boundary points using maximal Poisson-disk sampling, Voronoi cells and Delaunay triangulation, with a kd-tree for spatial search, under the supervision of Dr. Mohamed S. Ebeida (research scientist, Sandia National Laboratories).',
         ] },
         { title: 'Fin design for a phase-change thermal energy store', status: 'Journal of Energy Storage', href: '/projects/heat-storage/', bullets: [
@@ -116,7 +127,8 @@ const skills = [
     <div class="container">
       <h2 class="subhead" style="margin-top: 0">Education</h2>
       <ul class="timeline">
-        <li><span class="when">Expected May 2027</span><div><h3>Ph.D., Civil Engineering (Water Resources Engineering)</h3><p class="where">University of Tennessee, Knoxville</p></div></li>
+        <li><span class="when">May 2027</span><div><h3>Ph.D., Civil Engineering (Water Resources Engineering)</h3><p class="where">University of Tennessee, Knoxville</p></div></li>
+        <li><span class="when">December 2026</span><div><h3>M.S., Environmental Engineering (Water Resources)</h3><p class="where">University of Tennessee, Knoxville</p></div></li>
         <li><span class="when">June 2021</span><div><h3>B.S., Mechanical Engineering</h3><p class="where">Alexandria University, Egypt</p></div></li>
       </ul>
 
@@ -130,10 +142,10 @@ const skills = [
               <p class="where">{role.where}</p>
               {role.lines?.map((line) => (
                 <>
-                  {line.name && <p class="line-head" style="font-size: 1.02rem">{line.href ? <a href={line.href}>{line.name}</a> : line.name}</p>}
+                  {line.name && <p class="line-head" id={line.id} style="font-size: 1.02rem">{line.href ? <a href={line.href}>{line.name}</a> : line.name}</p>}
                   {line.items.map((item) => (
                     <>
-                      <p class="line-head">{item.title}{item.status && <span class="badge badge-quiet">{item.status}</span>}{item.href && <a href={item.href}>Project page →</a>}</p>
+                      <p class="line-head">{item.title}{item.status && <span class="badges">{item.status.split(' · ').map((s) => <span class="badge badge-quiet">{s}</span>)}</span>}{item.href && <a href={item.href}>Project page →</a>}</p>
                       {item.bullets.length > 0 && <ul>{item.bullets.map((b) => <li>{b}</li>)}</ul>}
                     </>
                   ))}

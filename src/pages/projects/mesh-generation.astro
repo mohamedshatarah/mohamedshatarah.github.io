@@ -1,0 +1,66 @@
+---
+// The 2D mesh generator in C++: undergraduate research supervised by Dr. Mohamed S. Ebeida. The
+// pictures and steps come from the 2021 portfolio (pages 3 to 7); no mesh-quality or run-time
+// figures are claimed, because none were recorded.
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import Figure from '../../components/Figure.astro';
+import meshSampling from '../../assets/img/mesh-sampling.png';
+import meshVoronoi from '../../assets/img/mesh-voronoi.jpg';
+import meshCircle from '../../assets/img/mesh-circle.jpg';
+import squareStreamlines from '../../assets/img/square-streamlines.png';
+import { projects } from '../../data/projects';
+
+const card = projects.find((p) => p.href === '/projects/mesh-generation/')!;
+---
+<ProjectLayout
+  title={card.title}
+  kicker="Computational geometry · C++"
+  badges={['Undergraduate research · Alexandria University · 2020 – 2021']}
+  dek={card.summary}
+  image="/og/mesh-generation.png"
+>
+  <section style="padding-top: 0">
+    <div class="container stack">
+      <Figure cols={2} max={880} images={[
+        { src: meshSampling, alt: 'Points placed along a closed boundary with rounded lobes, each drawn as a small yellow disk; the disks run evenly all the way round.' },
+        { src: meshVoronoi, alt: 'A mesh of polygonal Voronoi cells: a star-shaped part with long arms, filled with green cells, inside a square domain of red cells, with a band of thin, layered blue cells along the part\'s boundary.' },
+      ]} caption="<strong>From boundary points to cells.</strong> Left: points placed along a lobed boundary, each drawn with its disk. Right: Voronoi cells of a star-shaped part (green) and the domain around it (red), with a band of layered cells along the boundary (blue)." />
+      <div class="split">
+        <div class="block">
+          <h2>The problem</h2>
+          <p>Most CFD simulations run on a mesh, and the mesh limits how accurate and how fast the solution can be. This project was to write the meshing step in C++: code that meshes a 2D part and the domain around it from the Cartesian coordinates of their boundary points.</p>
+          <h2 style="margin-top: 1.6rem">What I did</h2>
+          <ul>
+            <li>Placed points along the part and domain boundaries by maximal Poisson-disk sampling, then filled the part and the domain with points the same way.</li>
+            <li>Built the Voronoi cell of each point, the region closer to that point than to any other, and the Delaunay triangulation of the points.</li>
+            <li>Implemented a kd-tree, with insertion, search and construction, so that the points near any location can be found without checking every point.</li>
+          </ul>
+        </div>
+        <div class="idea-box"><p><strong>Maximal Poisson-disk sampling</strong> places random points no closer than a set distance to one another and keeps adding them until no gap is left for another. The spacing stays even, but the points do not line up in rows.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container stack">
+      <div class="fig-row">
+        <div class="stack" style="gap: 14px">
+          <Figure images={[{ src: meshCircle, alt: 'A mesh of polygonal Voronoi cells in a rectangular domain containing a circular body: red cells inside the circle, green cells around it, each cell with a dot at the point it was built around.' }]} />
+          <p class="kicker" style="margin: 0">The same steps, another shape</p>
+          <h3>A circular body in a rectangular domain</h3>
+          <p>Red cells fill the circle and green cells the domain around it. Each cell holds the point it was built around.</p>
+        </div>
+        <div class="stack" style="gap: 14px">
+          <Figure images={[{ src: squareStreamlines, alt: 'Streamlines of a uniform flow around a square: they part ahead of the square, crowd together past its corners and close up again behind it, the same in front and behind.' }]} />
+          <p class="kicker" style="margin: 0">Before the mesh generator</p>
+          <h3>Flow around a square</h3>
+          <p>The project began with Dr. Ebeida's lectures on C++ programming and fluid mechanics: the governing equations, potential flow, the stream and potential functions, finite differences and contour plotting. As an exercise, I studied the inviscid flow around a square and drew its streamlines, pressure and both velocity components as contour lines.</p>
+        </div>
+      </div>
+      <div>
+        <h2 style="font-size: 1.3rem; margin-bottom: 0.8rem">Tools</h2>
+        <ul class="tags"><li>C++</li><li>Python</li><li>PostScript</li></ul>
+      </div>
+    </div>
+  </section>
+</ProjectLayout>

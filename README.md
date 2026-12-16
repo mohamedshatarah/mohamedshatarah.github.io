@@ -23,11 +23,12 @@ The workflow in `.github/workflows/deploy.yml` builds the site and publishes it 
 
 | Address | Page |
 | --- | --- |
-| `/` | Home: name and introduction, seven project cards with the Ph.D. research first, publications, About |
+| `/` | Home: name and introduction, nine project cards with the Ph.D. research first, publications, About |
 | `/projects/stormwater/` | Learned model of transient 3D flow in a stormwater separator, with the storm explorer |
 | `/projects/air2o-hvac/` | CFD for HVAC design at Air2O |
 | `/projects/heat-storage/` | Fin design for a phase-change heat-storage unit |
 | `/projects/numerical-methods/` | Turbulence, flow solvers, meshes and computing at scale |
+| `/projects/mesh-generation/` | A 2D mesh generator in C++: Poisson-disk sampling, Voronoi cells, Delaunay triangulation |
 | `/projects/piv-reduced-order-model/` | Reduced-order modeling of 9,000 measured PIV fields |
 | `/projects/energy-and-design/` | Electrolyzer, fuel cell, solar collector, vortex tube and mechanical design |
 | `/experience/` | Education, research, industry, teaching, leadership, awards and skills |

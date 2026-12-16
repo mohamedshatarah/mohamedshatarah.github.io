@@ -16,5 +16,5 @@ export const site = {
     scholar: 'https://scholar.google.com/citations?user=9caUl1IAAAAJ',
     github: 'https://github.com/shatarahhh',
   },
-  updated: 'October 2026',
+  updated: 'December 2026',
 };
