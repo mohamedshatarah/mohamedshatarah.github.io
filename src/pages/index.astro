@@ -9,6 +9,7 @@ import { projects } from '../data/projects';
 import { journalPapers, manuscripts, talks, markMe, type Paper, type Manuscript } from '../data/publications';
 import CoupledPlant from '../components/diagrams/CoupledPlant.astro';
 import ControlLoop from '../components/diagrams/ControlLoop.astro';
+import Bookshelf from '../components/diagrams/Bookshelf.astro';
 
 import stormCfd from '../assets/stormwater/high-cfd.png';
 import basinFields from '../assets/img/basin-fields.jpg';
@@ -30,7 +31,7 @@ const manuscriptThumbs: Record<Manuscript['thumb'], { src: ImageMetadata; alt: s
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
-  dateModified: '2026-12-16',
+  dateModified: '2026-12-30',
   mainEntity: {
     '@type': 'Person',
     name: site.name,
@@ -94,6 +95,13 @@ const jsonLd = {
                   <ControlLoop uid="card" />
                   <ControlLoop uid="card-tall" variant="tall" />
                   <figcaption><strong>From sensing to control.</strong> Live readings set the air pump; the dashed links are in progress.</figcaption>
+                </figure>
+              </div>
+            ) : p.diagram === 'bookshelf' ? (
+              <div class="tile-media plant loop">
+                <figure>
+                  <Bookshelf uid="card" />
+                  <Bookshelf uid="card-tall" variant="tall" decorative />
                 </figure>
               </div>
             ) : p.thumbs ? (

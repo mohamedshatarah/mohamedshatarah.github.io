@@ -23,14 +23,16 @@ The workflow in `.github/workflows/deploy.yml` builds the site and publishes it 
 
 | Address | Page |
 | --- | --- |
-| `/` | Home: name and introduction, nine project cards with the Ph.D. research first, publications, About |
+| `/` | Home: name and introduction, eleven project cards with the Ph.D. research first, publications, About |
 | `/projects/stormwater/` | Learned model of transient 3D flow in a stormwater separator, with the storm explorer |
 | `/projects/air2o-hvac/` | CFD for HVAC design at Air2O |
 | `/projects/heat-storage/` | Fin design for a phase-change heat-storage unit |
 | `/projects/numerical-methods/` | Turbulence, flow solvers, meshes and computing at scale |
 | `/projects/mesh-generation/` | A 2D mesh generator in C++: Poisson-disk sampling, Voronoi cells, Delaunay triangulation |
 | `/projects/piv-reduced-order-model/` | Reduced-order modeling of 9,000 measured PIV fields |
-| `/projects/energy-and-design/` | Electrolyzer, fuel cell, solar collector, vortex tube and mechanical design |
+| `/projects/natural-language-processing/` | Two team projects in natural language processing: a chatbot on a fine-tuned language model with retrieval (RAG), and authorship classifiers |
+| `/projects/energy-devices/` | Electrolyzer, fuel cell, solar collector and vortex tube (the old `/projects/energy-and-design/` forwards here) |
+| `/projects/underwater-vehicle/` | CFD and CAD for a student-built underwater robot |
 | `/experience/` | Education, research, industry, teaching, leadership, awards and skills |
 
 ## Files
@@ -42,7 +44,7 @@ The workflow in `.github/workflows/deploy.yml` builds the site and publishes it 
 | `src/data/publications.ts` | Papers, manuscripts and conference presentations |
 | `src/pages/` | One file per page |
 | `src/layouts/` | The page frame (`Base.astro`) and the frame for project pages (`ProjectLayout.astro`) |
-| `src/components/` | Reusable parts: figures, stat tiles, the storm explorer, icons, the coupled-plant diagram |
+| `src/components/` | Reusable parts: figures, stat tiles, the storm explorer, icons, and the diagrams of the coupled plant, the control loop, the authorship pipeline and its bookshelf of novels |
 | `src/diagrams/` | Diagrams drawn as SVG and inlined by `Diagram.astro` |
 | `src/assets/` | Images, resized and converted to WebP at build time |
 | `public/charts/`, `public/og/` | Charts, and the link-preview images shown when a page is shared |

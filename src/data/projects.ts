@@ -4,10 +4,12 @@ import sepCfd from '../assets/img/sep-cfd.jpg';
 import ahuVelocity from '../assets/img/ahu-velocity-tile.jpg';
 import pcmRow from '../assets/img/pcm-row.jpg';
 import channelStreaks from '../assets/img/channel-streaks.png';
-import podLab from '../assets/img/pod-lab.jpg';
-import pemFuelCell from '../assets/img/pem-fuel-cell.jpg';
+import podCascade from '../assets/img/pod-cascade.png';
+import pemElectrolyzer from '../assets/img/pem-electrolyzer.png';
+import solarEnd from '../assets/img/solar-end.jpg';
 import sepMl from '../assets/img/sep-ml.jpg';
-import fanArray from '../assets/img/cad-fan-array.jpg';
+import rovFlow from '../assets/img/rov-flow.jpg';
+import rovCad from '../assets/img/rov-cad.jpg';
 import meshSampling from '../assets/img/mesh-sampling.png';
 import meshVoronoi from '../assets/img/mesh-voronoi.jpg';
 
@@ -16,7 +18,7 @@ import meshVoronoi from '../assets/img/mesh-voronoi.jpg';
 // lets two cards share a row unevenly, split so that their texts end at the same height. tabletFull
 // makes a card fill its row on tablet-width screens.
 export type Thumb = { src: ImageMetadata; alt: string; label: string };
-export type Project = { href: string; kicker: string; title: string; summary: string; thumb?: ImageMetadata; thumbAlt?: string; thumbs?: Thumb[]; cover?: boolean; diagram?: 'coupled-plant' | 'control-loop'; linkLabel?: string; desktopSpan?: number; tabletFull?: boolean };
+export type Project = { href: string; kicker: string; title: string; summary: string; thumb?: ImageMetadata; thumbAlt?: string; thumbs?: Thumb[]; cover?: boolean; diagram?: 'coupled-plant' | 'control-loop' | 'bookshelf'; linkLabel?: string; desktopSpan?: number; tabletFull?: boolean };
 export const projects: Project[] = [
   {
     // Manuscripts in preparation: the card links to their current submission statuses.
@@ -77,20 +79,40 @@ export const projects: Project[] = [
     ],
   },
   {
-    href: '/projects/piv-reduced-order-model/', desktopSpan: 13, kicker: 'Reduced-order modeling (ROM) · measured flow · 2024',
+    // The picture is the analysis itself (one measured field and four of its POD modes), not the
+    // laboratory setup; the page credits the measurements to Dr. Li's laboratory.
+    href: '/projects/piv-reduced-order-model/', desktopSpan: 12, kicker: 'Reduced-order modeling (ROM) · measured flow · 2024',
     title: 'Extracting dominant structures in a turbulent flow from 9,000 PIV measurements',
-    summary: 'Reduced-order modeling describes a flow by a few dominant patterns, found here by proper orthogonal decomposition (POD) of particle image velocimetry (PIV) measured flow in a model separator.',
-    thumb: podLab, thumbAlt: 'A transparent model separator in a dark laboratory, lit green by a laser sheet.', cover: true,
+    summary: 'Reduced-order modeling describes a flow by a few dominant patterns. I wrote the code that finds them by proper orthogonal decomposition (POD) in particle image velocimetry (PIV) measurements of a model separator.',
+    thumb: podCascade, thumbAlt: 'One measured velocity field in a model separator, with a fast jet across its top, and four of its POD modes: mode 1 is one large patch in the jet, mode 11 a wave along its edge, and modes 101 and 401 finer and finer ripples.',
   },
   {
-    href: '/projects/energy-and-design/', desktopSpan: 11, tabletFull: true, kicker: 'Energy conversion and design · 2020 – 2023',
-    title: 'Hydrogen cells, solar heat and mechanical design',
-    summary: 'Shorter projects from freelance work, Air2O and my mechanical engineering degree. The electrolyzer, the solar collector and the vortex tube were each compared with experimental data before their results were used.',
-    // Two pictures, so the card reads as several projects, not one PEM study.
+    href: '/projects/energy-devices/', desktopSpan: 12, kicker: 'Energy conversion · freelance and undergraduate · 2020 – 2023',
+    title: 'Four energy devices, three of them checked against experiments',
+    summary: 'A PEM water electrolyzer and fuel cell, an evacuated-tube solar collector and a vortex tube, simulated for freelance clients and during my mechanical engineering degree. The electrolyzer, the collector and the vortex tube were compared with experimental data.',
     thumbs: [
-      { src: pemFuelCell, alt: "Current flux density on one periodic unit of a PEM fuel cell, simulated in Ansys Fluent.", label: 'PEM fuel cell' },
-      { src: fanArray, alt: 'Rendered CAD model of a fan array: two fans in blue housings, mounted side by side in a frame.', label: 'Fan array design' },
+      { src: pemElectrolyzer, alt: 'Current density in a cross-section of a PEM water electrolyzer, simulated in Ansys Fluent.', label: 'PEM electrolyzer' },
+      { src: solarEnd, alt: 'Structured hexahedral mesh at the closed end of an evacuated solar-collector tube.', label: 'Solar collector' },
     ],
+  },
+  {
+    href: '/projects/underwater-vehicle/', desktopSpan: 9, kicker: 'Underwater robotics · student team · 2021',
+    title: 'Lift, drag and center of pressure for a student-built underwater robot',
+    summary: 'For two years I worked with Robo-Tech, a student team that designed and built an underwater robot for the MATE Egypt Regional ROV Competition. I ran the external-flow CFD in Ansys Fluent.',
+    thumbs: [
+      { src: rovFlow, alt: 'Streamlines around the underwater robot in a CFD simulation: the flow speeds up over its dome and curls into eddies behind it.', label: 'CFD' },
+      { src: rovCad, alt: 'CAD assembly of the underwater robot: a frame carrying a clear dome and black thrusters.', label: 'CAD assembly' },
+    ],
+  },
+  {
+    // Two team projects of one natural language processing course, and the last card: a chatbot on a
+    // fine-tuned language model with retrieval (RAG), and authorship classifiers. The card draws the
+    // novels; Mohamed's own part is described on the page, not on the card. Being last, it fills its row
+    // on tablets.
+    href: '/projects/natural-language-processing/', desktopSpan: 15, tabletFull: true, kicker: 'Natural language processing · team course projects · 2024',
+    title: 'Adapting an open-weight LLM to specific documents with fine-tuning and RAG',
+    summary: 'A general language model knows little about a particular set of documents. Our team fine-tuned Llama 3.2, an open-weight large language model, on 154 question-and-answer pairs about Agatha Christie\'s novels, and used retrieval-augmented generation (RAG) to give it the relevant text with each question. In an earlier project, our classifiers told from word use whether Christie wrote a book, and judged 15 of the instructor\'s 18 test texts correctly.',
+    diagram: 'bookshelf',
   },
 ];
 

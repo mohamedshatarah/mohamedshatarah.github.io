@@ -1,0 +1,94 @@
+---
+// The authorship-attribution project as a pipeline: 64 novels by five authors, their features of word use
+// and style, four kinds of classifier, and the question they answer. The highlighted classifier, logistic
+// regression on word use, is the one Mohamed built; the caption beside the drawing says so. A tall
+// version is drawn for phones. uid keeps the arrow markers' ids unique.
+interface Props { uid?: string; decorative?: boolean; variant?: 'wide' | 'tall' }
+const { uid = 'main', decorative = false, variant = 'wide' } = Astro.props;
+const arrow = `url(#ap-arrow-${uid})`;
+const label =
+  "The team's pipeline. 64 novels by five authors become features of word use and style. Four kinds of classifier use them to tell who wrote a text, Agatha Christie or another author: k-means clustering, logistic regression, a support vector machine (SVM) and a decision tree. Logistic regression is highlighted.";
+const a11y = decorative ? { 'aria-hidden': 'true' } : { role: 'img', 'aria-label': label };
+const spines = [120, 104, 134, 94, 112];
+const tallSpines = [104, 90, 116, 80, 96];
+---
+{variant === 'wide' ? (
+<svg class="dg authorship cl-wide" viewBox="0 0 1000 282" {...a11y} xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id={`ap-arrow-${uid}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" class="dg-head" />
+    </marker>
+  </defs>
+
+  {/* the novels, as books on a shelf */}
+  {spines.map((h, i) => (
+    <g>
+      <rect x={13 + i * 35} y={188 - h} width="26" height={h} rx="3" class={i === 0 ? 'dg-unit' : 'dg-built'} />
+      <line x1={13 + i * 35} y1={202 - h} x2={39 + i * 35} y2={202 - h} class="dg-divider" />
+    </g>
+  ))}
+  <line x1="6" y1="189" x2="186" y2="189" class="dg-flow" />
+  <text x="96" y="232" class="ap-title" text-anchor="middle">64 novels</text>
+  <text x="96" y="264" class="ap-small" text-anchor="middle">5 authors</text>
+
+  {/* features of word use and style */}
+  <line x1="192" y1="120" x2="232" y2="120" class="dg-flow" marker-end={arrow} />
+  <rect x="236" y="58" width="210" height="124" rx="10" class="dg-built" />
+  <text x="341" y="106" class="ap-title" text-anchor="middle">Features</text>
+  <text x="341" y="142" class="ap-small" text-anchor="middle">word use</text>
+  <text x="341" y="170" class="ap-small" text-anchor="middle">and style</text>
+
+  {/* the four kinds of classifier; the highlighted one is the one Mohamed built */}
+  <line x1="446" y1="120" x2="488" y2="120" class="dg-flow" marker-end={arrow} />
+  <rect x="492" y="12" width="260" height="216" rx="10" class="dg-built" />
+  <text x="622" y="52" class="ap-title" text-anchor="middle">Classifiers</text>
+  <rect x="502" y="103" width="240" height="34" rx="8" class="ap-mine-bg" />
+  <text x="622" y="92" class="ap-small" text-anchor="middle">k-means</text>
+  <text x="622" y="128" class="ap-mine" text-anchor="middle">logistic regression</text>
+  <text x="622" y="164" class="ap-small" text-anchor="middle">SVM</text>
+  <text x="622" y="200" class="ap-small" text-anchor="middle">decision tree</text>
+
+  {/* the question */}
+  <line x1="752" y1="120" x2="794" y2="120" class="dg-flow" marker-end={arrow} />
+  <text x="897" y="114" class="ap-title" text-anchor="middle">Who wrote it?</text>
+  <text x="897" y="150" class="ap-small" text-anchor="middle">Christie or</text>
+  <text x="897" y="178" class="ap-small" text-anchor="middle">another author</text>
+</svg>
+) : (
+<svg class="dg authorship cl-tall" viewBox="0 0 640 516" {...a11y} xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id={`ap-arrow-${uid}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" class="dg-head" />
+    </marker>
+  </defs>
+  {/* the novels, as books on a shelf */}
+  {tallSpines.map((h, i) => (
+    <g>
+      <rect x={23 + i * 35} y={160 - h} width="26" height={h} rx="3" class={i === 0 ? 'dg-unit' : 'dg-built'} />
+      <line x1={23 + i * 35} y1={174 - h} x2={49 + i * 35} y2={174 - h} class="dg-divider" />
+    </g>
+  ))}
+  <line x1="16" y1="161" x2="196" y2="161" class="dg-flow" />
+  <text x="106" y="204" class="ap-title" text-anchor="middle">64 novels</text>
+  <text x="106" y="234" class="ap-small" text-anchor="middle">5 authors</text>
+  {/* features of word use and style */}
+  <line x1="204" y1="112" x2="252" y2="112" class="dg-flow" marker-end={arrow} />
+  <rect x="258" y="60" width="366" height="108" rx="10" class="dg-built" />
+  <text x="441" y="104" class="ap-title" text-anchor="middle">Features</text>
+  <text x="441" y="144" class="ap-small" text-anchor="middle">word use and style</text>
+  {/* the four kinds of classifier; the highlighted one is the one Mohamed built */}
+  <path d="M441 168 V214 H166 V258" class="dg-flow" marker-end={arrow} />
+  <rect x="16" y="264" width="300" height="236" rx="10" class="dg-built" />
+  <text x="166" y="304" class="ap-title" text-anchor="middle">Classifiers</text>
+  <rect x="28" y="355" width="276" height="34" rx="8" class="ap-mine-bg" />
+  <text x="166" y="344" class="ap-small" text-anchor="middle">k-means</text>
+  <text x="166" y="380" class="ap-mine" text-anchor="middle">logistic regression</text>
+  <text x="166" y="416" class="ap-small" text-anchor="middle">SVM</text>
+  <text x="166" y="452" class="ap-small" text-anchor="middle">decision tree</text>
+  {/* the question */}
+  <line x1="316" y1="382" x2="358" y2="382" class="dg-flow" marker-end={arrow} />
+  <text x="494" y="376" class="ap-title" text-anchor="middle">Who wrote it?</text>
+  <text x="494" y="412" class="ap-small" text-anchor="middle">Christie or</text>
+  <text x="494" y="440" class="ap-small" text-anchor="middle">another author</text>
+</svg>
+)}

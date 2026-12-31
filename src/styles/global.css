@@ -281,12 +281,42 @@ svg.dg { width: 100%; height: auto; }
 .dg .cl-small { font-size: 19px; fill: var(--muted); }
 .dg .dg-flow-next { stroke: var(--teal); stroke-width: 1.7; fill: none; stroke-dasharray: 6 5; }
 .dg .dg-head-next { fill: var(--teal); }
+/* The authorship-attribution diagram: larger labels, since its card draws it small. Teal marks my part. */
+.dg .ap-title { font-size: 30px; font-weight: 700; fill: var(--navy); }
+.dg .ap-small { font-size: 23px; fill: var(--muted); }
+.dg .ap-mine { font-size: 23px; font-weight: 700; fill: var(--teal); }
+.dg .ap-mine-bg { fill: var(--teal-tint, #e4f1f1); stroke: var(--teal); stroke-width: 1.6; }
+/* The bookshelf of the 64 novels: each author's name and count under the books; Christie's in teal. */
+.dg .bs-board { fill: var(--navy); }
+.dg .bs-band { fill: var(--navy); opacity: 0.16; }
+.dg .bs-band-mine { fill: #ffffff; opacity: 0.38; }
+.dg .bs-name { font-size: 24px; font-weight: 700; fill: var(--navy); }
+.dg .bs-name.bs-mine { fill: var(--teal); }
+.dg .bs-count { font-size: 20px; fill: var(--muted); }
 /* The control-loop card draws a taller version of its diagram on phones, so its labels stay readable. */
 .tile-media.loop .cl-tall { display: none; }
 @media (max-width: 620px) {
   .tile-media.loop .cl-wide { display: none; }
   .tile-media.loop .cl-tall { display: block; }
   .projects-grid > .tile.tablet-full .tile-media.loop { aspect-ratio: auto; height: auto; }
+}
+/* A chat transcript on a white panel, in fixed colors like the figures: questions on the right in navy,
+   the model's answers on the left in a teal tint. */
+.chat { display: grid; gap: 10px; align-content: start; }
+.chat .chat-note { margin: 0 0 2px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #67727b; }
+.chat .chat-note cite { font-style: italic; text-transform: none; letter-spacing: 0; font-weight: 600; }
+.chat .turn { max-width: 88%; margin: 0; padding: 10px 14px; border-radius: 14px; font-size: 0.97rem; line-height: 1.45; }
+.chat .turn .who { display: block; margin-bottom: 3px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.chat .q { justify-self: end; background: #16324f; color: #ffffff; border-bottom-right-radius: 4px; }
+.chat .q .who { color: #b8c7d6; }
+.chat .a { justify-self: start; background: #e4f1f1; color: #16324f; border-bottom-left-radius: 4px; }
+.chat .a .who { color: #00797c; }
+/* On its own page the authorship diagram is drawn no wider than 860 px, and in its tall version on phones. */
+.ap-figure svg.dg { display: block; max-width: 860px; margin-inline: auto; }
+.ap-figure svg.dg.cl-tall { display: none; }
+@media (max-width: 620px) {
+  .ap-figure svg.dg.cl-wide { display: none; }
+  .ap-figure svg.dg.cl-tall { display: block; max-width: 520px; }
 }
 
 /* ---------- stat tiles: label, value, context (value in the same sans, proportional figures) ---------- */

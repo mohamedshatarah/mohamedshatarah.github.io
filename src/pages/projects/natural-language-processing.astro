@@ -1,0 +1,117 @@
+---
+// Natural language processing: two four-person team projects of one course, on Agatha Christie's novels.
+// Project 2, a chatbot on a fine-tuned open-weight language model with retrieval-augmented generation
+// (RAG), comes first; project 1, authorship classifiers, second. The team's work is labeled as the
+// team's, and each "What I did" says only what Mohamed did. The chat turns are copied word for word
+// from the fine-tuned model's saved output.
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import Stats from '../../components/Stats.astro';
+import Bookshelf from '../../components/diagrams/Bookshelf.astro';
+import AuthorshipPipeline from '../../components/diagrams/AuthorshipPipeline.astro';
+import { projects } from '../../data/projects';
+
+const card = projects.find((p) => p.href === '/projects/natural-language-processing/')!;
+const repo = 'https://github.com/shatarahhh/nlp-524-ML-models-for-Authorship-Attributions';
+---
+<ProjectLayout
+  title={card.title}
+  kicker="Natural language processing · Large language models · Machine learning"
+  badges={['Team course projects, Fall 2024']}
+  dek="Two team projects for a natural language processing course, both on Agatha Christie's novels: a chatbot built on a fine-tuned large language model (LLM) with retrieval-augmented generation (RAG), and classifiers that tell from a book's word use whether Christie wrote it."
+  links={[{ label: 'Classifier code, report and slides', href: repo, icon: 'code' }]}
+  image="/og/natural-language-processing.png"
+>
+  <section style="padding-top: 0">
+    <div class="container stack">
+      <div class="split">
+        <figure class="figure-block">
+          <div class="paper chat" style="padding: 16px 18px">
+            <p class="chat-note">Spoiler: <cite>And Then There Were None</cite></p>
+            <p class="turn q"><span class="who">Question</span>Who was the killer in 'And Then There Were None'?</p>
+            <p class="turn a"><span class="who">Fine-tuned model</span>The killer in 'And Then There Were None' is revealed to be Judge Wargrave.</p>
+            <p class="turn q"><span class="who">Question</span>How do you know that?</p>
+            <p class="turn a"><span class="who">Fine-tuned model</span>I know that he admitted to being the murderer in his manuscript, which was discovered after the deaths of all the other characters.</p>
+          </div>
+          <figcaption class="caption"><strong>Two turns with the fine-tuned model,</strong> copied from its saved output. Retrieved text goes into each prompt, and the second answer builds on the first.</figcaption>
+        </figure>
+        <div class="block">
+          <p class="kicker">Project 2 · Large language models</p>
+          <h2>A chatbot that answers questions about the novels</h2>
+          <p>A general language model knows little about particular books, and it invents details when it does not know. Retrieval-augmented generation (RAG) hands it the relevant text with each question.</p>
+          <h3>What the team built</h3>
+          <ul>
+            <li>A knowledge base of plot summaries, analyses and key facts. For each question, the three closest entries, found by comparing averaged GloVe word vectors, go into the prompt.</li>
+            <li>Open-weight models, downloaded and run locally instead of through a paid service: Qwen 2.5 with 7 billion parameters, Llama 3.2 with 3 billion, and GPT-2 for comparison.</li>
+            <li>Full fine-tuning of Llama 3.2 on 154 question-and-answer pairs about the novels.</li>
+            <li>A Gradio web chat that keeps the previous turn, so follow-up questions work.</li>
+            <li>A second version built with LangChain, which retrieves from the full texts of nine Christie novels, split into chunks in a Chroma vector database, and answers with Llama 3.1 run through Ollama.</li>
+          </ul>
+          <h3>What I did</h3>
+          <ul>
+            <li>Ran the models and the fine-tuning on the university's ISAAC-NG GPU cluster.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container stack">
+      <div>
+        <p class="kicker">Project 1 · Classical machine learning</p>
+        <h2>Who wrote it? Telling Agatha Christie from four other novelists</h2>
+      </div>
+      <figure class="figure-block">
+        <div class="paper ap-figure" style="padding: 18px 20px 12px">
+          <Bookshelf uid="page" />
+          <Bookshelf uid="page-tall" variant="tall" decorative />
+        </div>
+        <figcaption class="caption"><strong>The 64 novels.</strong> Twelve are by Agatha Christie (teal); the other 52 are by Maurice Leblanc, G. K. Chesterton, Herman Melville and Lewis Carroll. All come from Project Gutenberg.</figcaption>
+      </figure>
+      <div class="split">
+        <div class="block">
+          <h3>The problem</h3>
+          <p>Writers leave habits in their text: how long their sentences run, which words they reach for, how often they use quotes or contractions. The task was to tell Agatha Christie's novels from those of the four other authors.</p>
+          <h3>What the team built</h3>
+          <ul>
+            <li>Cleaned the texts and split each novel into chapters and 100-sentence chunks.</li>
+            <li>Measured word use (word and word-pair frequencies weighted by TF-IDF) and style (sentence and word length, punctuation, vocabulary richness, readability).</li>
+            <li>Compared k-means clustering without labels, logistic regression, a support vector machine and a decision tree that votes over a book's chunks.</li>
+          </ul>
+        </div>
+        <div class="block">
+          <h3>What I did</h3>
+          <ul>
+            <li>Wrote the supervised classifiers on word use: TF-IDF features of single words and word pairs, fed to logistic regression in scikit-learn.</li>
+            <li>Balanced the training set by oversampling, since it held 7 Christie novels against 41 by the other authors.</li>
+            <li>The Christie-or-not classifier labeled all 13 held-out novels correctly. I also tried a version that names any of the five authors.</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="figure-block">
+        <div class="paper ap-figure" style="padding: 16px 20px">
+          <AuthorshipPipeline uid="page" />
+          <AuthorshipPipeline uid="page-tall" variant="tall" decorative />
+        </div>
+        <figcaption class="caption"><strong>The team's pipeline.</strong> The highlighted classifier, logistic regression on word use, is the one I built.</figcaption>
+      </figure>
+      <Stats items={[
+        { value: '13 of 13', label: 'held-out novels classified correctly', context: 'my classifier on word use: Christie or not' },
+        { value: '15 of 18', label: 'test texts from the instructor', context: "judged correctly by the team's final model, a decision tree" },
+      ]} />
+    </div>
+  </section>
+
+  <section>
+    <div class="container stack">
+      <div class="strip"><p><strong>Why it is here.</strong> It is machine learning on text instead of flow fields, with the same habits: ground the model in its source material, test it on data it has not seen, and prefer a model whose decisions can be explained.</p></div>
+      <div class="split">
+        <div>
+          <h2 style="font-size: 1.3rem; margin-bottom: 0.8rem">Tools</h2>
+          <ul class="tags"><li>Python</li><li>PyTorch</li><li>Hugging Face Transformers</li><li>Gradio</li><li>GloVe (gensim)</li><li>scikit-learn</li><li>imbalanced-learn</li><li>NLTK</li><li>pandas</li><li>ISAAC-NG (GPUs)</li></ul>
+        </div>
+        <p class="caption" style="margin: 0">Team: Adam R. McDaniel, Ahmad Amirivojdan, Vincent G. Broda and Mohamed Shatarah. Course: Natural Language Processing (COSC 524), University of Tennessee, Fall 2024. The classifier code is public; the chatbot code is not.</p>
+      </div>
+    </div>
+  </section>
+</ProjectLayout>

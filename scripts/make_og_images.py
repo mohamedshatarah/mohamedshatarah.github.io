@@ -90,15 +90,19 @@ PAGES = [
     ("heat-storage", "THERMAL STORAGE · J. ENERGY STORAGE, 2024", "Fin geometry that shortens the charging time of a heat-storage unit", ["pcm-row.jpg"]),
     ("numerical-methods", "HOW I WORK", "Below the surrogates: turbulence, solvers, meshes and computing", ["channel-streaks.png"]),
     ("mesh-generation", "COMPUTATIONAL GEOMETRY · C++", "A 2D mesh generator in C++, from boundary points to Voronoi cells", ["mesh-sampling.png", "mesh-voronoi.jpg"]),
-    ("piv-reduced-order-model", "REDUCED-ORDER MODELING · 2024", "Extracting dominant structures in a turbulent flow from 9,000 PIV measurements", ["pod-lab.jpg"]),
-    ("energy-and-design", "ENERGY CONVERSION AND DESIGN", "Hydrogen cells, solar heat and mechanical design", ["pem-fuel-cell.jpg", "cad-fan-array.jpg"]),
+    ("piv-reduced-order-model", "REDUCED-ORDER MODELING · 2024", "Extracting dominant structures in a turbulent flow from 9,000 PIV measurements", ["pod-cascade.png"]),
+    ("natural-language-processing", "NATURAL LANGUAGE PROCESSING · 2024", "Adapting an open-weight LLM to specific documents with fine-tuning and RAG", []),
+    ("energy-devices", "ENERGY CONVERSION", "Four energy devices, three of them checked against experiments", ["pem-electrolyzer.png", "solar-end.jpg"]),
+    ("underwater-vehicle", "UNDERWATER ROBOTICS · 2021", "Lift, drag and center of pressure for a student-built underwater robot", ["rov-flow.jpg", "rov-cad.jpg"]),
 ]
 for stem, kicker, title, pictures in PAGES:
     image, draw = frame()
     draw.text((72, 80), kicker, font=font("Inter-SemiBold.ttf", 22), fill=TEAL)
-    y = block(draw, (72, 122), title, font("InterDisplay-Bold.ttf", 50), 540, NAVY, 8)
+    # A page without a picture (natural language processing, whose figures are drawings) sets its title across
+    # the full width instead.
+    y = block(draw, (72, 122), title, font("InterDisplay-Bold.ttf", 50 if pictures else 64), 540 if pictures else 1000, NAVY, 8)
     draw.text((72, y + 24), "Mohamed Shatarah", font=font("Inter-Regular.ttf", 28), fill=INK)
-    width = 500 // len(pictures)
+    width = 500 // max(len(pictures), 1)
     for k, name in enumerate(pictures):
         paste(image, root / "src/assets/img" / name, (650 + k * (width + 10), 110, width, 400))
     image.save(out / f"{stem}.png", optimize=True)

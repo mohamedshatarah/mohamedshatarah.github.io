@@ -1,0 +1,47 @@
+---
+// The Robo-Tech student team's underwater robot (MATE Egypt Regional ROV Competition, 2021): my external-flow
+// CFD in Ansys Fluent, and the vehicle's CAD assembly. The vehicle's design and build were team work; no
+// drag or stability figures are claimed, because none were recorded.
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import Figure from '../../components/Figure.astro';
+import rovFlow from '../../assets/img/rov-flow.jpg';
+import rovCad from '../../assets/img/rov-cad.jpg';
+import { projects } from '../../data/projects';
+
+const card = projects.find((p) => p.href === '/projects/underwater-vehicle/')!;
+---
+<ProjectLayout
+  title={card.title}
+  kicker="Underwater robotics"
+  badges={['Robo-Tech student team · 2021']}
+  dek="For two years I worked with Robo-Tech, a student team that designed and built an underwater robot, a remotely operated vehicle (ROV), for the MATE Egypt Regional ROV Competition. I ran the external-flow CFD in Ansys Fluent."
+  image="/og/underwater-vehicle.png"
+>
+  <section style="padding-top: 0">
+    <div class="container split reverse">
+      <Figure images={[{ src: rovFlow, alt: 'Side view of streamlines around the underwater robot, colored by velocity: the flow speeds up over its dome and curls into small eddies behind the thrusters and under the frame.' }]}
+        caption="<strong>Flow around the robot.</strong> Streamlines from the external-flow simulation in Ansys Fluent." />
+      <div class="block">
+        <h2>The problem</h2>
+        <p>An underwater robot has to hold its position and attitude while it works. Drag sets the thrust it needs; lift and the center of pressure decide whether the flow pitches it.</p>
+        <h2 style="margin-top: 1.6rem">What I did</h2>
+        <ul>
+          <li>Simulated the external flow around the vehicle in Ansys Fluent.</li>
+          <li>Computed its lift, drag and center of pressure, to inform the team's design choices for lower drag and better stability.</li>
+        </ul>
+        <p>The team built the vehicle and competed with it in June 2021.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container split">
+      <Figure images={[{ src: rovCad, alt: 'CAD assembly of the underwater robot: a frame carrying a clear dome and black thrusters, with a linkage mechanism below it.' }]}
+        caption="<strong>The vehicle's CAD assembly</strong> in SOLIDWORKS." />
+      <div>
+        <h2 style="font-size: 1.3rem; margin-bottom: 0.8rem">Tools</h2>
+        <ul class="tags"><li>Ansys Fluent</li><li>SOLIDWORKS (CSWA certified, 2020)</li></ul>
+      </div>
+    </div>
+  </section>
+</ProjectLayout>

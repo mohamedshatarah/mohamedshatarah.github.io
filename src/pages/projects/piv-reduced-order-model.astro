@@ -1,5 +1,6 @@
 ---
-// Reduced-order modeling of measured flow: POD and DMD of 9,000 PIV fields.
+// Reduced-order modeling of measured flow: POD and DMD of 9,000 PIV fields. The measurements are Dr. Haochen
+// Li's (his preprint is linked at the end); the POD and DMD code is mine, written for a course project.
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
 import Figure from '../../components/Figure.astro';
 import Stats from '../../components/Stats.astro';
@@ -9,16 +10,16 @@ import podLab from '../../assets/img/pod-lab.jpg';
   title="Extracting dominant structures in a turbulent flow from 9,000 PIV measurements"
   kicker="Reduced-order modeling (ROM) · Measured flow data"
   badges={['Course project, 2024']}
-  dek="Reduced-order modeling (ROM) describes a flow by a few dominant patterns, found here by proper orthogonal decomposition (POD) of particle image velocimetry (PIV) measured flow in a model separator."
+  dek="Reduced-order modeling (ROM) describes a flow by a few dominant patterns. For a course project, I wrote Python code that finds them in 9,000 velocity fields that Dr. Haochen Li's laboratory measured in a model separator with particle image velocimetry (PIV)."
   image="/og/piv-reduced-order-model.png"
 >
   <section style="padding-top: 0">
     <div class="container split reverse">
       <Figure images={[{ src: podLab, alt: 'A transparent model separator in a dark laboratory, lit green by a laser sheet. Fine particles in the water glow in the lit plane between the inlet and outlet pipes.' }]}
-        caption="<strong>The experiment.</strong> A laser sheet lights fine particles in the water; each pair of camera photos gives one velocity field." />
+        caption="<strong>The experiment, run by Dr. Haochen Li's laboratory.</strong> A laser sheet lights fine particles in the water; each pair of camera photos gives one velocity field." />
       <div class="block">
         <h2>The problem</h2>
-        <p>The other projects on this site build fast models from simulations. This one starts from 9,000 measured velocity fields of the turbulent flow in a model separator. The fewer patterns describe them, the smaller a fast model can be.</p>
+        <p>The fast flow models elsewhere on this site learn from simulations. This one starts from 9,000 measured velocity fields of the turbulent flow in a model separator. The fewer patterns describe them, the smaller a fast model can be.</p>
         <h2 style="margin-top: 1.6rem">What I did</h2>
         <ul>
           <li>Cut away the regions under the pipes and mirrored the frames so the flow runs left to right.</li>
@@ -55,7 +56,7 @@ import podLab from '../../assets/img/pod-lab.jpg';
           <h2 style="font-size: 1.3rem; margin-bottom: 0.8rem">Tools</h2>
           <ul class="tags"><li>Python</li><li>SciPy</li><li>PyDMD</li><li>ISAAC-NG (HPC)</li></ul>
         </div>
-        <p class="caption" style="margin: 0">Measurements: Water Infrastructure Laboratory, University of Tennessee (Dr. Haochen Li).</p>
+        <p class="caption" style="margin: 0">Measurements: Dr. Haochen Li, Water Infrastructure Laboratory, University of Tennessee, described in his preprint <a href="https://arxiv.org/abs/2407.16045">arXiv:2407.16045</a> (2024).</p>
       </div>
     </div>
   </section>
